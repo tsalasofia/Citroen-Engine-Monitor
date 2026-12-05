@@ -1,2 +1,6 @@
-K-line (ISO 9141 / KWP2000) protocol rather than CAN. That affects what to buy and how fast the gauge updates...
-A Bluetooth ELM327 adapter v1.5 better on mine
+K-line protocol rather than CAN on c2. affects how fast the gauge updates...
+ ELM327 v1.5 better on c2
+
+wiring is
+cig lighter usb from car into esp32, clean 5V, and the display runs off 3V3 pin, then connect esp to lcd 
+
