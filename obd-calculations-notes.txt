@@ -1,0 +1,4 @@
+010C  	Engine RPM	           (A × 256 + B) / 4
+010D	   Vehicle speed              	A
+0111  	Throttle position	       A × 100 / 255
+0105   	Coolant temperature	          A - 40  ****************
