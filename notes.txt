@@ -1,5 +1,11 @@
-K-line protocol rather than CAN on c2. affects how fast the gauge updates...
- ELM327 v1.5 better on c2
+ELM327 v2.1 COMPATIBLE on C2 2004 1.1 petrol 
+
+OBD PROTOCOL AND CONNECTION TIME on CITROEN C2 
+Protocol: ISO 14230-4 KWP
+Initialization: 5-baud initialization
+Communication speed: 10.4 kbaud
+
+COMMUNICATION
 
 wiring is
 cig lighter usb from car into esp32, clean 5V, and the display runs off 3V3 pin, then connect esp to lcd 
