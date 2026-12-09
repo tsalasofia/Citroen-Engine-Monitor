@@ -1,6 +1,9 @@
-//2/12/2026 hardware will be  ESP32 + Waveshare 1.28" round LCD + ELM327 Bluetooth
+//2/12/2026 hardware will be  ESP32 DEV + Waveshare 1.28" round LCD + ELM327 v2.1 BLE
 // Libraries: "GFX Library for Arduino" BluetoothSerial is built in.
 // Board: ESP32 Dev Module, Partition Scheme: "Huge APP (3MB No OTA)"
+//=====================================================
+// ========= THIS IS A TEMPORARY SKETCH ===============
+//=====================================================
 
 #include <Arduino_GFX_Library.h>
 #include "BluetoothSerial.h"
@@ -13,8 +16,8 @@
 #define PIN_RST  33
 #define PIN_BL   22
 
-// IMPORANT CHECK !!! 
-const char* OBD_NAME = "OBDII";
+// IMPORANT CHECK !!! OR REPLACE. WILL BLANK THESE OUT LATER 
+const char* OBD_NAME = "OBDBLE";
 
 Arduino_DataBus *bus = new Arduino_ESP32SPI(PIN_DC, PIN_CS, PIN_SCK, PIN_MOSI, GFX_NOT_DEFINED, VSPI);
 Arduino_GFX *gfx = new Arduino_GC9A01(bus, PIN_RST, 0, true);
@@ -45,7 +48,7 @@ String sendCmd(const char* cmd, uint32_t timeoutMs = 1500) {
   return r;
 }
 
-// Returns true and fills a/b with the data bytes. prefix e.g. "410C"
+// Returns true and fills a/b with the data bytes
 bool queryPid(const char* cmd, const char* prefix, int &a, int &b) {
   String r = sendCmd(cmd);
   int i = r.indexOf(prefix);
@@ -54,7 +57,7 @@ bool queryPid(const char* cmd, const char* prefix, int &a, int &b) {
   b = (r.length() >= (unsigned)i + 8) ? strtol(r.substring(i + 6, i + 8).c_str(), NULL, 16) : 0;
   return true;
 }
-
+// TEMPORARY 
 bool connectObd() {
   gfx->fillScreen(BLACK);
   gfx->setTextColor(WHITE, BLACK);
@@ -67,7 +70,7 @@ bool connectObd() {
   sendCmd("ATL0");   // linefeeds off
   sendCmd("ATS0");   // spaces off
   sendCmd("ATSP0");  // auto protocol
-  sendCmd("0100", 15000);  // first request triggers K-line bus init, can take several seconds
+  //sendCmd("0100", 15000);  // first request triggers K-line bus init, can take several seconds
   return true;
 }
 
@@ -114,7 +117,7 @@ void loop() {
     while (!connectObd()) delay(1000);
     drawStatic();
   }
-
+// ============ CALCULATIONS ==========
   int a, b;
   if (queryPid("010C", "410C", a, b)) showRpm(((a * 256) + b) / 4);
   if (queryPid("010D", "410D", a, b)) showSpeed(a);
