@@ -1,12 +1,14 @@
-# Citroen-Engine-Monitor
-reads ECU info and displays
+
+
 <div align="center">
-  <h1>ELM327 v2.1 COMPATIBLE on C2 2004 1.1 petrol</h1>
+  <h1>Citroen-Engine-Monitor</h1>
+  <h2>reads ECU info and displays</h2>
 </div>
 
 <hr />
 
 <h2>OBD PROTOCOL AND CONNECTION TIME on CITROEN C2</h2>
+ELM327 v2.1 COMPATIBLE on C2 2004 1.1 petrol
 
 <ul>
   <li><strong>name:</strong> <code>OBDBLE</code></li>
