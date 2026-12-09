@@ -1,4 +1,4 @@
-//2/12/2026 hardware will be  ESP32 DEV + Waveshare 1.28" round LCD + ELM327 v2.1 BLE
+//2/12/2026 hardware will be  ESP32 DEV + wired in Waveshare 1.28" round LCD + ELM327 v2.1 BLE
 // Libraries: "GFX Library for Arduino" BluetoothSerial is built in.
 // Board: ESP32 Dev Module, Partition Scheme: "Huge APP (3MB No OTA)"
 //=====================================================
