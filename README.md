@@ -1,7 +1,7 @@
 
 
 <div align="center">
-  <h1>Citroen-Engine-Monitor</h1>
+  <h1>Car Engine Monitor</h1>
   <h2>reads ECU info and displays</h2>
 </div>
 
