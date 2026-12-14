@@ -1,0 +1,52 @@
+// a TEST for the lcd screen, to ensure its connected
+
+#include <Arduino_GFX_Library.h>
+
+#define PIN_DC    26
+#define PIN_CS    27
+#define PIN_SCK   14
+#define PIN_MOSI  13
+#define PIN_RST   33
+#define PIN_BL    25
+
+Arduino_DataBus *bus = new Arduino_ESP32SPI(
+    PIN_DC,
+    PIN_CS,
+    PIN_SCK,
+    PIN_MOSI,
+    GFX_NOT_DEFINED
+);
+
+// GC9A01 display for this project
+Arduino_GFX *gfx = new Arduino_GC9A01(
+    bus,
+    PIN_RST,
+    0,
+    true
+);
+
+void setup() {
+
+    Serial.begin(115200);
+
+    pinMode(PIN_BL, OUTPUT);
+    digitalWrite(PIN_BL, HIGH);
+
+    if (!gfx->begin()) {
+        Serial.println("LCD initialization failed.");
+        while (1);
+    }
+
+    gfx->fillScreen(RGB565_BLACK);
+
+    gfx->setTextColor(RGB565_WHITE);
+    gfx->setTextSize(2);
+    gfx->setCursor(45, 110);
+    gfx->println("HELLO!");
+
+    Serial.println("LCD OK!");
+}
+
+void loop() {
+
+}
