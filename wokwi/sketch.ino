@@ -1,24 +1,28 @@
 //test test test
 // WOKWI UI PREVIEW SKETCH
 // =====================================================
-
 #include <Arduino_GFX_Library.h>
 
-#define PIN_DC   27
-#define PIN_CS   5
-#define PIN_SCK  18
-#define PIN_MOSI 23
-#define PIN_RST  33
-#define PIN_BL   22
+// LCD pins - ESP32 LEFT SIDE ONLY
+#define PIN_DC    26
+#define PIN_CS    27
+#define PIN_SCK   14
+#define PIN_MOSI  13
+#define PIN_RST   33
+#define PIN_BL    25
 
 Arduino_DataBus *bus =
   new Arduino_ESP32SPI(
-    PIN_DC, PIN_CS, PIN_SCK, PIN_MOSI,
-    GFX_NOT_DEFINED, VSPI
+    PIN_DC,
+    PIN_CS,
+    PIN_SCK,
+    PIN_MOSI,
+    GFX_NOT_DEFINED
   );
 
-// ILI9341 driver for Wokwi simulation ONLY 
-Arduino_GFX *gfx = new Arduino_ILI9341(bus, PIN_RST, 0);
+// GC9A01 driver - REAL WAVESHARE DISPLAY
+Arduino_GFX *gfx =
+  new Arduino_GC9A01(bus, PIN_RST, 0, true);
 
 // Round screen geometry (Waveshare 1.28" is 240x240)
 const int CENTER_X = 120;
