@@ -15,6 +15,7 @@ ELM327 v2.1 COMPATIBLE on C2 2004 1.1 petrol
   <li><strong>Protocol:</strong> <code>ISO 14230-4 KWP</code></li>
   <li><strong>Initialization:</strong> 5-baud initialization</li>
   <li><strong>Communication speed:</strong> 10.4 kbaud</li>
+  <li><strong>run .ino inside /experiment-4 to use finished code</li>
 </ul>
 
 <hr />
