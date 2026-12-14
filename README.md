@@ -39,5 +39,5 @@ ESP32 DEV (client) ---> FFF2(w) ---> ELM327 v2.1 (server) ---> FFF1(r) ---> ESP3
 <h3>wiring is :</h3>
 
 <p>
-  cig lighter usb from car into esp32, clean 5V, and the display runs off 3V3 pin, then connect esp to lcd
+  cig lighter usb from car into esp32, esp connected to lcd, esp connects to obd
 </p>
