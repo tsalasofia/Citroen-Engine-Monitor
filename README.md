@@ -9,7 +9,6 @@
 
 <h2>OBD PROTOCOL AND CONNECTION TIME on CITROEN C2</h2>
 <ul>
-  <li><strong>name:</strong> OBDBLE</li>
   <li><strong>Protocol:</strong> ISO 14230-4 KWP</li>
   <li><strong>Initialization:</strong> 5-baud </li>
   <li><strong>Communication speed:</strong> 10.4 kbaud</li>
