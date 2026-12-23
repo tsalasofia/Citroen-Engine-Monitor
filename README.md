@@ -8,8 +8,6 @@
 <hr />
 
 <h2>OBD PROTOCOL AND CONNECTION TIME on CITROEN C2</h2>
-ELM327 v2.1 COMPATIBLE on C2 2004 1.1 petrol
-
 <ul>
   <li><strong>name:</strong> <code>OBDBLE</code></li>
   <li><strong>Protocol:</strong> <code>ISO 14230-4 KWP</code></li>
@@ -19,12 +17,6 @@ ELM327 v2.1 COMPATIBLE on C2 2004 1.1 petrol
 </ul>
 
 <hr />
-
-<h3>COMMUNICATION rough idea :</h3>
-
-<pre>
-ESP32 DEV (client) ---> FFF2(w) ---> ELM327 v2.1 (server) ---> FFF1(r) ---> ESP32 DEV (client)
-</pre>
 
 <p>both components connect with BLE.</p>
 
